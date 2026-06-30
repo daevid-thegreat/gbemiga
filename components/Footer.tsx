@@ -1,4 +1,25 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+function useIsMobile(breakpoint = 640) {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(`(max-width: ${breakpoint}px)`).matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, [breakpoint]);
+
+  return isMobile;
+}
+
 export default function Footer() {
+  const isMobile = useIsMobile();
+
   const navLinks = ["About", "Service", "Resume", "Project"];
   const socials = [
     { label: "Be", title: "Behance", href: "https://behance.net" },
@@ -12,17 +33,17 @@ export default function Footer() {
       <div
         style={{
           borderBottom: "1px solid #21262D",
-          padding: "40px 0",
+          padding: isMobile ? "32px 0" : "40px 0",
         }}
       >
         <div
           className="container"
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 20,
+            flexDirection: isMobile ? "column" : "row",
+            justifyContent: isMobile ? "flex-start" : "space-between",
+            alignItems: isMobile ? "flex-start" : "center",
+            gap: isMobile ? 16 : 20,
           }}
         >
           <h3
@@ -50,6 +71,7 @@ export default function Footer() {
               fontWeight: 700,
               fontSize: 13,
               textDecoration: "none",
+              whiteSpace: "nowrap",
             }}
           >
             Contact me ↗
@@ -61,10 +83,10 @@ export default function Footer() {
       <div
         className="container"
         style={{
-          padding: "52px 24px",
+          padding: isMobile ? "40px 24px" : "52px 24px",
           display: "grid",
-          gridTemplateColumns: "2fr 1fr 1fr",
-          gap: 48,
+          gridTemplateColumns: isMobile ? "1fr" : "2fr 1fr 1fr",
+          gap: isMobile ? 36 : 48,
         }}
       >
         {/* Brand */}
@@ -87,7 +109,7 @@ export default function Footer() {
               lineHeight: 1.75,
               color: "rgba(255,255,255,0.4)",
               fontFamily: "DM Sans, sans-serif",
-              maxWidth: 340,
+              maxWidth: isMobile ? "100%" : 340,
               marginBottom: 20,
             }}
           >
@@ -196,18 +218,16 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div
-        style={{ borderTop: "1px solid #21262D" }}
-      >
+      <div style={{ borderTop: "1px solid #21262D" }}>
         <div
           className="container"
           style={{
             padding: "20px 24px",
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 12,
+            flexDirection: isMobile ? "column" : "row",
+            justifyContent: isMobile ? "flex-start" : "space-between",
+            alignItems: isMobile ? "flex-start" : "center",
+            gap: isMobile ? 8 : 12,
           }}
         >
           <span

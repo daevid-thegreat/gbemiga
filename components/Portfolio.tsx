@@ -21,16 +21,7 @@ export default function Portfolio() {
       <div className="container">
 
         {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            marginBottom: 40,
-            flexWrap: "wrap",
-            gap: 20,
-          }}
-        >
+        <div className="portfolio-header">
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
               <div style={{ width: 32, height: 2, background: "#1A56DB" }} />
@@ -60,26 +51,10 @@ export default function Portfolio() {
               <span style={{ color: "#1A56DB" }}>Portfolio</span>
             </h2>
           </div>
-
-          {/* <button
-            style={{
-              padding: "12px 24px",
-              borderRadius: 999,
-              background: "#1A56DB",
-              color: "#fff",
-              fontFamily: "Syne, sans-serif",
-              fontWeight: 700,
-              fontSize: 13,
-              cursor: "pointer",
-              border: "none",
-            }}
-          >
-            See All ↗
-          </button> */}
         </div>
 
         {/* Filter pills */}
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 36 }}>
+        <div className="portfolio-filters">
           {cats.map((c) => (
             <button
               key={c}
@@ -95,6 +70,7 @@ export default function Portfolio() {
                 background: active === c ? "#1A56DB" : "#F8F9FC",
                 color: active === c ? "#fff" : "#6B7280",
                 border: active === c ? "none" : "1px solid #E5E7EB",
+                whiteSpace: "nowrap",
               }}
             >
               {c}
@@ -103,13 +79,7 @@ export default function Portfolio() {
         </div>
 
         {/* Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 20,
-          }}
-        >
+        <div className="portfolio-grid">
           {filtered.map((p) => (
             <div
               key={p.title}
@@ -191,6 +161,7 @@ export default function Portfolio() {
                     fontSize: 12,
                     color: "#9CA3AF",
                     fontFamily: "DM Sans, sans-serif",
+                    flexWrap: "wrap",
                   }}
                 >
                   <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
@@ -213,20 +184,7 @@ export default function Portfolio() {
         </div>
 
         {/* Collab note */}
-        <div
-          style={{
-            marginTop: 56,
-            padding: "28px 32px",
-            borderRadius: 20,
-            background: "#EEF3FF",
-            border: "1px solid rgba(26,86,219,0.15)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 20,
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="portfolio-collab">
           <div>
             <div
               style={{
@@ -271,6 +229,69 @@ export default function Portfolio() {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .portfolio-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          margin-bottom: 40px;
+          flex-wrap: wrap;
+          gap: 20px;
+        }
+
+        .portfolio-filters {
+          display: flex;
+          gap: 8px;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          margin-bottom: 36px;
+          padding-bottom: 4px;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+
+        .portfolio-filters::-webkit-scrollbar {
+          display: none;
+        }
+
+        .portfolio-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+
+        .portfolio-collab {
+          margin-top: 56px;
+          padding: 28px 32px;
+          border-radius: 20px;
+          background: #eef3ff;
+          border: 1px solid rgba(26, 86, 219, 0.15);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        /* Tablet: 2 columns */
+        @media (max-width: 900px) {
+          .portfolio-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+
+        /* Mobile: 1 column, tighter collab card padding */
+        @media (max-width: 600px) {
+          .portfolio-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .portfolio-collab {
+            padding: 24px 20px;
+          }
+        }
+      `}</style>
     </section>
   );
 }

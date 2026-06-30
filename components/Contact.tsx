@@ -52,7 +52,7 @@ export default function Contact() {
                 color: "#1A56DB",
               }}
             >
-              Let's work together
+              Let&apos;s work together
             </span>
           </div>
 
@@ -75,7 +75,7 @@ export default function Contact() {
                 fontStyle: "italic",
               }}
             >
-              Let's Discuss
+              Let&apos;s Discuss
             </span>
           </h2>
 
@@ -88,7 +88,7 @@ export default function Contact() {
               marginBottom: 36,
             }}
           >
-            Drop your email and let's start the conversation. I respond within 24 hours.
+            Drop your email and let&apos;s start the conversation. I respond within 24 hours.
           </p>
 
           {/* Input row */}

@@ -1,3 +1,5 @@
+"use client";
+
 const skills = [
   { name: "Photoshop", level: 92 },
   { name: "Illustrator", level: 88 },
@@ -29,26 +31,10 @@ export default function About() {
           </span>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 80,
-            alignItems: "start",
-          }}
-        >
+        <div className="about-grid">
           {/* Left */}
           <div>
-            <h2
-              style={{
-                fontFamily: "Syne, sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(2rem, 3.5vw, 3rem)",
-                lineHeight: 1.15,
-                color: "#0D1117",
-                marginBottom: 20,
-              }}
-            >
+            <h2 className="about-heading">
               Designing brands that{" "}
               <span style={{ color: "#1A56DB" }}>speak</span>{" "}
               before you say a{" "}
@@ -89,13 +75,7 @@ export default function About() {
             </p>
 
             {/* Highlights */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 16,
-              }}
-            >
+            <div className="about-highlights">
               {[
                 { icon: "🎨", text: "Brand Identity Design" },
                 { icon: "♟️", text: "Brand Strategy" },
@@ -208,6 +188,52 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .about-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 80px;
+          align-items: start;
+        }
+
+        .about-heading {
+          font-family: Syne, sans-serif;
+          font-weight: 800;
+          font-size: clamp(2rem, 3.5vw, 3rem);
+          line-height: 1.15;
+          color: #0d1117;
+          margin-bottom: 20px;
+        }
+
+        .about-highlights {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+
+        /* Tablet: tighten the gap before stacking */
+        @media (max-width: 1024px) {
+          .about-grid {
+            gap: 48px;
+          }
+        }
+
+        /* Mobile: stack into a single column */
+        @media (max-width: 768px) {
+          .about-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+          }
+        }
+
+        /* Small phones: drop highlights to a single column too */
+        @media (max-width: 420px) {
+          .about-highlights {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 }

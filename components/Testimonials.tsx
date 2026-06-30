@@ -32,16 +32,7 @@ export default function Testimonials() {
   const [current, setCurrent] = useState(0);
 
   return (
-    <section
-      style={{
-        background: "#0D1117",
-        borderRadius: 28,
-        margin: "0 16px 0",
-        padding: "80px 0",
-        overflow: "hidden",
-        position: "relative",
-      }}
-    >
+    <section className="testimonials-section">
       {/* Glows */}
       <div
         style={{
@@ -121,18 +112,12 @@ export default function Testimonials() {
               lineHeight: 1.7,
             }}
           >
-            Leaders I've worked with on how my work transformed their brands.
+            Leaders I&apos;ve worked with on how my work transformed their brands.
           </p>
         </div>
 
         {/* Cards */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 16,
-          }}
-        >
+        <div className="testimonials-grid">
           {testimonials.map((t, i) => (
             <div
               key={t.name}
@@ -163,7 +148,7 @@ export default function Testimonials() {
                   userSelect: "none",
                 }}
               >
-                "
+                &quot;
               </div>
 
               {/* Stars */}
@@ -257,6 +242,43 @@ export default function Testimonials() {
           ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .testimonials-section {
+          background: #0d1117;
+          border-radius: 28px;
+          margin: 0 16px 0;
+          padding: 80px 0;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .testimonials-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+
+        /* Tablet: 2 columns, third card spans full width */
+        @media (max-width: 900px) {
+          .testimonials-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+
+        /* Mobile: 1 column, tighter outer spacing */
+        @media (max-width: 600px) {
+          .testimonials-section {
+            margin: 0 8px 0;
+            padding: 56px 0;
+            border-radius: 20px;
+          }
+
+          .testimonials-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 }

@@ -1,3 +1,5 @@
+"use client";
+
 const services = [
   {
     title: "Brand Identity",
@@ -32,16 +34,7 @@ export default function Services() {
       <div className="container">
 
         {/* Header */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            marginBottom: 64,
-            flexWrap: "wrap",
-            gap: 24,
-          }}
-        >
+        <div className="services-header">
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
               <div style={{ width: 32, height: 2, background: "#FBBF24" }} />
@@ -71,28 +64,14 @@ export default function Services() {
               <span style={{ color: "#FBBF24" }}>Services</span>
             </h2>
           </div>
-          <p
-            style={{
-              fontSize: 14,
-              lineHeight: 1.7,
-              color: "rgba(255,255,255,0.45)",
-              fontFamily: "DM Sans, sans-serif",
-              maxWidth: 380,
-            }}
-          >
+          <p className="services-desc">
             Your brand isn&apos;t just what it looks like — it&apos;s how it speaks. I design
             communication assets that tell clearer, stronger, and more confident stories.
           </p>
         </div>
 
         {/* Cards */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 20,
-          }}
-        >
+        <div className="services-grid">
           {services.map((s) => (
             <div
               key={s.title}
@@ -179,31 +158,57 @@ export default function Services() {
                   </li>
                 ))}
               </ul>
-              {/* 
-              <button
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "10px 18px",
-                  borderRadius: 999,
-                  background: s.featured ? "#0D1117" : "#1A56DB",
-                  color: "#fff",
-                  fontFamily: "Syne, sans-serif",
-                  fontWeight: 700,
-                  fontSize: 12,
-                  cursor: "pointer",
-                  border: "none",
-                  alignSelf: "flex-start",
-                  marginTop: 4,
-                }}
-              >
-                Get Started ↗
-              </button> */}
             </div>
           ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .services-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          margin-bottom: 64px;
+          flex-wrap: wrap;
+          gap: 24px;
+        }
+
+        .services-desc {
+          font-size: 14px;
+          line-height: 1.7;
+          color: rgba(255, 255, 255, 0.45);
+          font-family: "DM Sans", sans-serif;
+          max-width: 380px;
+        }
+
+        .services-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+
+        /* Tablet: 2 columns, description goes full width above cards */
+        @media (max-width: 900px) {
+          .services-grid {
+            grid-template-columns: 1fr 1fr;
+          }
+
+          .services-desc {
+            max-width: 100%;
+          }
+        }
+
+        /* Mobile: single column cards */
+        @media (max-width: 640px) {
+          .services-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .services-header {
+            margin-bottom: 40px;
+          }
+        }
+      `}</style>
     </section>
   );
 }

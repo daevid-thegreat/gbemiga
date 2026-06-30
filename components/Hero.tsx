@@ -57,15 +57,8 @@ export default function Hero() {
         }}
       />
 
-      <div className="container" style={{ position: "relative", zIndex: 1 }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 420px",
-            gap: 64,
-            alignItems: "center",
-          }}
-        >
+      <div className="container hero-inner" style={{ position: "relative", zIndex: 1 }}>
+        <div className="hero-grid">
           {/* Left */}
           <div>
             {/* Badge */}
@@ -103,16 +96,7 @@ export default function Hero() {
               </span>
             </div>
 
-            <h1
-              style={{
-                fontFamily: "Syne, sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(2.6rem, 5vw, 4rem)",
-                lineHeight: 1.08,
-                color: "#FFFFFF",
-                marginBottom: 20,
-              }}
-            >
+            <h1 className="hero-heading">
               I&apos;m{" "}
               <span
                 style={{
@@ -145,16 +129,7 @@ export default function Hero() {
               <span style={{ color: "#E5E7EB" }}>Brand Designer</span>
             </h1>
 
-            <p
-              style={{
-                fontSize: 16,
-                lineHeight: 1.7,
-                color: "rgba(255,255,255,0.5)",
-                fontFamily: "DM Sans, sans-serif",
-                maxWidth: 440,
-                marginBottom: 36,
-              }}
-            >
+            <p className="hero-paragraph">
               I craft brand identities, strategies, and communications that
               help businesses tell clearer, stronger, and more confident stories.
             </p>
@@ -196,14 +171,7 @@ export default function Hero() {
             </div>
 
             {/* Stats row */}
-            <div
-              style={{
-                display: "flex",
-                gap: 0,
-                paddingTop: 28,
-                borderTop: "1px solid rgba(255,255,255,0.08)",
-              }}
-            >
+            <div className="hero-stats">
               {[
                 { num: "50+", label: "Projects" },
                 { num: "3+", label: "Years Exp" },
@@ -211,10 +179,9 @@ export default function Hero() {
               ].map((stat, i) => (
                 <div
                   key={stat.label}
+                  className="hero-stat"
                   style={{
-                    flex: 1,
-                    paddingRight: 24,
-                    borderRight: i < 3 ? "1px solid rgba(255,255,255,0.08)" : "none",
+                    borderRight: i < 2 ? "1px solid rgba(255,255,255,0.08)" : "none",
                     paddingLeft: i > 0 ? 24 : 0,
                   }}
                 >
@@ -244,7 +211,7 @@ export default function Hero() {
           </div>
 
           {/* Right — photo */}
-          <div style={{ position: "relative" }}>
+          <div className="hero-photo-wrap" style={{ position: "relative" }}>
             {/* Decorative ring */}
             <div
               style={{
@@ -295,67 +262,98 @@ export default function Hero() {
                 }}
               />
             </div>
-
-            {/* Tool chips floating on image */}
-            {/* <div
-              style={{
-                position: "absolute",
-                bottom: 20,
-                left: "50%",
-                transform: "translateX(-50%)",
-                display: "flex",
-                gap: 6,
-                zIndex: 2,
-                flexWrap: "wrap",
-                justifyContent: "center",
-                padding: "0 16px",
-              }}
-            >
-              {["Ps", "Ai", "CorelDraw", "Figma", "Canva", "AI"].map((t) => (
-                <span
-                  key={t}
-                  style={{
-                    padding: "4px 10px",
-                    borderRadius: 999,
-                    background: "rgba(13,17,23,0.85)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    color: "#fff",
-                    fontSize: 11,
-                    fontFamily: "Syne, sans-serif",
-                    fontWeight: 600,
-                    backdropFilter: "blur(8px)",
-                  }}
-                >
-                  {t}
-                </span>
-              ))}
-            </div> */}
-
-            {/* Behance card */}
-            {/* <div
-              style={{
-                position: "absolute",
-                top: 20,
-                right: -20,
-                padding: "10px 14px",
-                borderRadius: 12,
-                background: "#1A56DB",
-                color: "#fff",
-                fontFamily: "Syne, sans-serif",
-                fontWeight: 700,
-                fontSize: 12,
-                boxShadow: "0 8px 24px rgba(26,86,219,0.4)",
-                zIndex: 2,
-              }}
-            >
-              Be
-              <div style={{ fontSize: 10, fontWeight: 400, fontFamily: "DM Sans, sans-serif", opacity: 0.8, marginTop: 1 }}>
-                Behance
-              </div>
-            </div> */}
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .hero-grid {
+          display: grid;
+          grid-template-columns: 1fr 420px;
+          gap: 64px;
+          align-items: center;
+        }
+
+        .hero-heading {
+          font-family: Syne, sans-serif;
+          font-weight: 800;
+          font-size: clamp(2.6rem, 5vw, 4rem);
+          line-height: 1.08;
+          color: #ffffff;
+          margin-bottom: 20px;
+        }
+
+        .hero-paragraph {
+          font-size: 16px;
+          line-height: 1.7;
+          color: rgba(255, 255, 255, 0.5);
+          font-family: "DM Sans", sans-serif;
+          max-width: 440px;
+          margin-bottom: 36px;
+        }
+
+        .hero-stats {
+          display: flex;
+          gap: 0;
+          padding-top: 28px;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-stat {
+          flex: 1;
+          padding-right: 24px;
+        }
+
+        .hero-photo-wrap {
+          width: 100%;
+          max-width: 420px;
+          margin: 0 auto;
+        }
+
+        /* Tablet: tighten the gap and shrink the photo column before stacking */
+        @media (max-width: 1024px) {
+          .hero-grid {
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+          }
+        }
+
+        /* Mobile: stack into a single column, text first, photo below */
+        @media (max-width: 768px) {
+          .hero-grid {
+            grid-template-columns: 1fr;
+            gap: 32px;
+          }
+
+          .hero-grid > div:first-child {
+            order: 1;
+          }
+
+          .hero-photo-wrap {
+            order: 2;
+            max-width: 320px;
+          }
+
+          .hero-paragraph {
+            max-width: 100%;
+          }
+
+          .hero-stats {
+            justify-content: space-between;
+          }
+
+          .hero-stat {
+            padding-right: 12px !important;
+            padding-left: 12px !important;
+          }
+        }
+
+        @media (max-width: 420px) {
+          .hero-photo-wrap {
+            max-width: 100%;
+          }
+        }
+      `}</style>
     </section>
   );
 }
