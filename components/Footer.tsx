@@ -28,7 +28,16 @@ export default function Footer() {
   ];
 
   return (
-    <footer style={{ background: "#0D1117", marginTop: 8 }}>
+    <footer
+      style={{
+        background: "#0D1117",
+        marginTop: 8,
+        width: "100%",
+        maxWidth: "100vw",
+        overflowX: "hidden",
+        boxSizing: "border-box",
+      }}
+    >
       {/* CTA strip */}
       <div
         style={{
@@ -44,6 +53,8 @@ export default function Footer() {
             justifyContent: isMobile ? "flex-start" : "space-between",
             alignItems: isMobile ? "flex-start" : "center",
             gap: isMobile ? 16 : 20,
+            boxSizing: "border-box",
+            width: "100%",
           }}
         >
           <h3
@@ -52,12 +63,14 @@ export default function Footer() {
               fontWeight: 800,
               fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
               color: "#fff",
+              margin: 0,
             }}
           >
             Let&apos;s{" "}
             <span style={{ color: "#FBBF24" }}>Connect</span> there
           </h3>
           <a
+
             href="mailto:akinbiola.daniel@gmail.com"
             style={{
               display: "inline-flex",
@@ -72,6 +85,7 @@ export default function Footer() {
               fontSize: 13,
               textDecoration: "none",
               whiteSpace: "nowrap",
+              flexShrink: 0,
             }}
           >
             Contact me ↗
@@ -87,10 +101,12 @@ export default function Footer() {
           display: "grid",
           gridTemplateColumns: isMobile ? "1fr" : "2fr 1fr 1fr",
           gap: isMobile ? 36 : 48,
+          boxSizing: "border-box",
+          width: "100%",
         }}
       >
         {/* Brand */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <div
             style={{
               fontFamily: "Syne, sans-serif",
@@ -120,8 +136,9 @@ export default function Footer() {
           </p>
 
           {/* Social icons */}
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             {socials.map((s) => (
+
               <a
                 key={s.label}
                 href={s.href}
@@ -143,6 +160,7 @@ export default function Footer() {
                   fontSize: 12,
                   textDecoration: "none",
                   transition: "background 0.2s",
+                  flexShrink: 0,
                 }}
               >
                 {s.label}
@@ -152,7 +170,7 @@ export default function Footer() {
         </div>
 
         {/* Navigation */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <h4
             style={{
               fontFamily: "Syne, sans-serif",
@@ -166,9 +184,19 @@ export default function Footer() {
           >
             Navigation
           </h4>
-          <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+          <ul
+            style={{
+              listStyle: "none",
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              margin: 0,
+              padding: 0,
+            }}
+          >
             {navLinks.map((l) => (
               <li key={l}>
+
                 <a
                   href={`#${l.toLowerCase()}`}
                   style={{
@@ -187,7 +215,7 @@ export default function Footer() {
         </div>
 
         {/* Contact */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <h4
             style={{
               fontFamily: "Syne, sans-serif",
@@ -209,6 +237,8 @@ export default function Footer() {
               fontSize: 13,
               color: "rgba(255,255,255,0.45)",
               fontFamily: "DM Sans, sans-serif",
+              overflowWrap: "anywhere",
+              wordBreak: "break-word",
             }}
           >
             <span>+234 8121 212 7934</span>
@@ -228,6 +258,8 @@ export default function Footer() {
             justifyContent: isMobile ? "flex-start" : "space-between",
             alignItems: isMobile ? "flex-start" : "center",
             gap: isMobile ? 8 : 12,
+            boxSizing: "border-box",
+            width: "100%",
           }}
         >
           <span
@@ -238,15 +270,6 @@ export default function Footer() {
             }}
           >
             © 2026 Gbemiga Samson. All rights reserved.
-          </span>
-          <span
-            style={{
-              fontSize: 12,
-              color: "rgba(255,255,255,0.25)",
-              fontFamily: "DM Sans, sans-serif",
-            }}
-          >
-            User Terms &amp; Conditions | Privacy Policy
           </span>
         </div>
       </div>
